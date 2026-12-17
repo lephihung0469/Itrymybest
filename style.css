@@ -1,0 +1,289 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg-page: radial-gradient(circle at top, #27211c 0%, #12100e 70%);
+  --card-bg: rgba(255, 255, 255, 0.05);
+  --border-color: rgba(255, 255, 255, 0.14);
+  --accent: #e0b36a;
+  --text-main: #f3efe8;
+  --text-muted: #b8b0a4;
+}
+
+/* 5 BỘ NỀN RIÊNG THEO TỪNG THỂ LOẠI SÁCH */
+body.theme-home {
+  --bg-page: radial-gradient(circle at 20% 0%, #2c241d 0%, #13110f 55%, #0b0a09 100%);
+  --accent: #e5b869;
+}
+
+body.theme-scifi {
+  /* Sa mạc Arrakis và ánh hoàng hôn hương dược */
+  --bg-page: radial-gradient(circle at 80% 10%, #5c2e11 0%, #241208 48%, #0d0805 100%);
+  --card-bg: rgba(42, 22, 10, 0.72);
+  --border-color: rgba(242, 166, 90, 0.32);
+  --accent: #f2a65a;
+}
+
+body.theme-mystery {
+  /* Đêm sương mù và ánh đèn vàng trên chuyến tàu tuyết */
+  --bg-page: radial-gradient(circle at 50% 0%, #203347 0%, #0f1824 55%, #070b11 100%);
+  --card-bg: rgba(15, 24, 36, 0.78);
+  --border-color: rgba(143, 184, 219, 0.28);
+  --accent: #8fb8db;
+}
+
+body.theme-fantasy {
+  /* Rừng cổ đại Trung Địa xanh thẫm ánh vàng cổ */
+  --bg-page: radial-gradient(circle at 15% 10%, #1d4732 0%, #0d2419 52%, #06100b 100%);
+  --card-bg: rgba(12, 33, 23, 0.76);
+  --border-color: rgba(212, 175, 55, 0.3);
+  --accent: #d4af37;
+}
+
+body.theme-classic {
+  /* Bầu trời sao đêm hành tinh B612 */
+  --bg-page: radial-gradient(circle at 85% 15%, #2a3b75 0%, #141c3d 55%, #0a0e21 100%);
+  --card-bg: rgba(22, 30, 62, 0.74);
+  --border-color: rgba(255, 224, 130, 0.3);
+  --accent: #ffe082;
+}
+
+body.theme-horror {
+  /* Bầu trời giông bão Gothic và sắc đỏ thẫm */
+  --bg-page: radial-gradient(circle at 50% 0%, #3b1721 0%, #190d12 52%, #09080a 100%);
+  --card-bg: rgba(24, 13, 17, 0.8);
+  --border-color: rgba(217, 95, 118, 0.3);
+  --accent: #d95f76;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--bg-page);
+  background-attachment: fixed;
+  color: var(--text-main);
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  padding: 40px 20px 70px;
+}
+
+/* Chuẩn Times New Roman 13pt cho toàn bộ đoạn văn */
+p {
+  font-family: "Times New Roman", Times, serif;
+  font-size: 13pt;
+  line-height: 1.7;
+  color: var(--text-main);
+  margin-bottom: 16px;
+}
+
+.container {
+  max-width: 1020px;
+  margin: 0 auto;
+}
+
+.article-container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* Đầu trang chủ */
+.hero {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.hero-tag {
+  display: inline-block;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent);
+  border: 1px solid var(--border-color);
+  padding: 6px 14px;
+  border-radius: 999px;
+  margin-bottom: 16px;
+}
+
+.hero h1 {
+  font-size: 2.5rem;
+  margin-bottom: 14px;
+  letter-spacing: 0.5px;
+}
+
+.hero p {
+  max-width: 640px;
+  margin: 0 auto;
+  color: var(--text-muted);
+}
+
+/* Lưới 5 thẻ sách ở trang chủ */
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 24px;
+}
+
+.book-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 26px;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.book-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
+}
+
+/* Màu nhấn riêng cho từng thẻ ở trang chủ */
+.card-scifi { border-top: 4px solid #f2a65a; }
+.card-scifi:hover { border-color: #f2a65a; }
+.card-scifi .genre-badge { color: #f2a65a; border-color: rgba(242, 166, 90, 0.4); }
+
+.card-mystery { border-top: 4px solid #8fb8db; }
+.card-mystery:hover { border-color: #8fb8db; }
+.card-mystery .genre-badge { color: #8fb8db; border-color: rgba(143, 184, 219, 0.4); }
+
+.card-fantasy { border-top: 4px solid #d4af37; }
+.card-fantasy:hover { border-color: #d4af37; }
+.card-fantasy .genre-badge { color: #d4af37; border-color: rgba(212, 175, 55, 0.4); }
+
+.card-classic { border-top: 4px solid #ffe082; }
+.card-classic:hover { border-color: #ffe082; }
+.card-classic .genre-badge { color: #ffe082; border-color: rgba(255, 224, 130, 0.4); }
+
+.card-horror { border-top: 4px solid #d95f76; }
+.card-horror:hover { border-color: #d95f76; }
+.card-horror .genre-badge { color: #d95f76; border-color: rgba(217, 95, 118, 0.4); }
+
+.genre-badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-color);
+  color: var(--accent);
+  margin-bottom: 14px;
+}
+
+.book-card h2 {
+  font-size: 1.35rem;
+  margin-bottom: 6px;
+}
+
+.author-line {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+  font-style: italic;
+}
+
+.read-more {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+/* Giao diện các trang con */
+.top-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.nav-btn {
+  display: inline-block;
+  color: var(--text-main);
+  text-decoration: none;
+  padding: 8px 16px;
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  font-size: 0.92rem;
+  background: rgba(255, 255, 255, 0.04);
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.nav-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: var(--accent);
+}
+
+.book-sheet {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  padding: 40px 36px;
+  backdrop-filter: blur(8px);
+}
+
+.book-header {
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 24px;
+  margin-bottom: 28px;
+}
+
+.book-header h1 {
+  font-size: 2.1rem;
+  margin-bottom: 8px;
+}
+
+.book-meta {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.content-block {
+  margin-bottom: 28px;
+}
+
+.content-block h2 {
+  font-size: 1.2rem;
+  color: var(--accent);
+  margin-bottom: 12px;
+  letter-spacing: 0.5px;
+}
+
+.quote-box {
+  border-left: 3px solid var(--accent);
+  background: rgba(0, 0, 0, 0.22);
+  padding: 18px 22px;
+  border-radius: 0 12px 12px 0;
+  margin: 26px 0;
+}
+
+.quote-box p {
+  font-style: italic;
+  margin-bottom: 0;
+}
+
+.bottom-nav {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 30px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 640px) {
+  .book-sheet {
+    padding: 26px 20px;
+  }
+  .hero h1 {
+    font-size: 1.9rem;
+  }
+}
